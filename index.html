@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estatísticas Monetárias e de Crédito — SFN</title><style>:root{--bg:#f3f7f6;--panel:#fff;--panel-soft:#f6faf9;--panel-tint:#edf7f4;--line:#d7e7e4;--line-strong:#bddbd5;--text:#0b303b;--muted:#56717a;--muted-2:#789097;--teal:#008f7e;--teal-dark:#006b60;--mint:#53cdbb;--lime:#c8d400;--green:#80b918;--purple:#667bd8;--rose:#d85b73;--amber:#f0b840;--shadow:0 8px 24px rgba(11,48,59,.06);--r:13px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Aptos,"Segoe UI",Arial,sans-serif;font-size:13px;color:var(--text);background:linear-gradient(180deg,#f9fbfb,#f1f6f5);font-variant-numeric:tabular-nums;min-height:100vh}
+.wrap{max-width:1560px;margin:0 auto;padding:14px 16px 10px}
+header.hd{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);display:flex;align-items:center;gap:18px;padding:12px 20px;position:relative;overflow:hidden}
+header.hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal-dark),var(--teal),var(--lime))}
+.badge{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--teal-dark),var(--teal));color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;letter-spacing:.5px;flex:none}
+.hd .tt{flex:1;min-width:0}
+.hd h1{margin:0;font-size:19px;font-weight:800;color:var(--teal-dark)}
+.hd .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.hd .sub b{color:var(--text)}
+.hd .ref{border-left:1px solid var(--line);padding-left:18px;text-align:right}
+.hd .ref small{display:block;font-size:10px;letter-spacing:.8px;color:var(--muted-2);font-weight:700}
+.hd .ref span{font-size:18px;font-weight:900;color:var(--teal-dark)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0;background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 14px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.3px;text-transform:uppercase}
+.filters select{max-width:380px;font:inherit;font-size:13px;color:var(--text);padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;min-width:150px}
+.ms{position:relative}
+.ms>button{font:inherit;font-size:13px;padding:6px 26px 6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:#fff;color:var(--text);min-width:210px;text-align:left;cursor:pointer;position:relative}
+.ms>button:after{content:"▾";position:absolute;right:9px;top:6px;color:var(--muted)}
+.ms .pn{display:none;position:absolute;z-index:30;top:calc(100% + 4px);left:0;background:#fff;border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 12px 30px rgba(11,48,59,.15);padding:6px;max-height:320px;overflow:auto;min-width:280px}
+.ms.open .pn{display:block}
+.ms .pn label{flex-direction:row;align-items:center;gap:7px;text-transform:none;font-size:12.5px;font-weight:500;color:var(--text);padding:4px 6px;border-radius:6px;cursor:pointer;letter-spacing:0}
+.ms .pn label:hover{background:var(--panel-tint)}
+.ms .pn .all{border-bottom:1px solid var(--line);margin-bottom:4px;font-weight:700}
+.banner{flex:1;min-width:220px;align-self:center;padding:7px 12px;border-radius:8px;background:var(--panel-soft);border:1px solid var(--line);color:var(--muted);font-size:12px}
+.banner.sel{background:#fbfde6;border-color:var(--lime);color:var(--text)}
+.btn{font:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:12px}
+.kpi{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 12px 10px 14px;display:flex;gap:10px;align-items:center;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--teal))}
+.kpi .ic{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#e3f6f2,#c7ece5);display:grid;place-items:center;color:var(--teal-dark);flex:none}
+.kpi .ic svg{width:24px;height:24px}
+.kpi .lb{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.kpi .vl{font-size:25px;font-weight:900;color:var(--teal-dark);line-height:1.15;white-space:nowrap}
+.kpi .nt{font-size:11px;color:var(--muted-2);margin-top:1px}
+.up{color:#2f8a2f;font-weight:700}.dn{color:#c2334f;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr .92fr 1.25fr;gap:12px;align-items:start}
+.grid.g2{grid-template-columns:1.25fr 1fr}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.card .ch{display:flex;align-items:center;gap:10px;padding-bottom:8px;margin-bottom:8px;position:relative}
+.card .ch:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,var(--teal),rgba(0,143,126,0))}
+.card .ch .ci{width:30px;height:30px;border-radius:50%;background:var(--panel-tint);color:var(--teal-dark);display:grid;place-items:center;flex:none}
+.card .ch .ci svg{width:16px;height:16px}
+.card .ch h2{margin:0;font-size:13.5px;font-weight:800;flex:1}
+.card .ch .n{font-size:10px;font-weight:700;color:var(--muted-2);letter-spacing:.5px;text-transform:uppercase}
+.card .desc{font-size:11.5px;color:var(--muted);margin:-2px 0 6px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font-size:10.5px;fill:var(--muted)}
+.chart .grid line{stroke:#e8f0ee}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:4px 0 2px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend span.off{opacity:.35}
+.legend span{cursor:pointer;user-select:none}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#0b303b;color:#fff;font-size:12px;border-radius:8px;padding:7px 9px;box-shadow:0 8px 20px rgba(0,0,0,.2);display:none;max-width:320px}
+.tip b{display:block;margin-bottom:3px;color:var(--lime)}
+.tip .r{display:flex;gap:8px;justify-content:space-between}
+.tip .r i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{position:sticky;top:0;background:#fff;text-align:right;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;padding:5px 6px;border-bottom:1px solid var(--line-strong);cursor:pointer;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t td{padding:4px 5px;border-bottom:1px solid #eef4f2;text-align:right;white-space:nowrap}
+table.t td.l{text-align:left;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+table.t tr:hover td{background:var(--panel-tint)}
+table.t tr.tot td{font-weight:800;background:#fbfde6}
+.tw{max-height:390px;overflow:auto}
+.bars .row{display:grid;grid-template-columns:150px 1fr 92px;gap:8px;align-items:center;padding:3px 0;font-size:12px}
+.bars .row .bl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .row .bt{height:10px;background:#eef4f2;border-radius:5px;overflow:hidden}
+.bars .row .bt div{height:100%;border-radius:0 4px 4px 0}
+.bars .row .bv{text-align:right;font-weight:700}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:#fff;margin:6px 0}
+.stack div{height:100%}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc{background:var(--panel-soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;position:relative;overflow:hidden}
+.mc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--teal);opacity:.5}
+.mc .l{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.mc .v{font-size:16px;font-weight:900;color:var(--teal-dark);margin-top:2px}
+.mc .s{font-size:10.5px;color:var(--muted-2)}
+footer{margin-top:12px;color:var(--muted-2);font-size:11px;line-height:1.5;background:var(--panel);border-radius:var(--r);padding:10px 14px}
+footer b{color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:12px;border:0;background:#fff;padding:6px 10px;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--teal);color:#fff;font-weight:700}
+@media (max-width:1300px){.grid,.grid.g2{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.grid,.grid.g2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.hd .ref{display:none}.mini{grid-template-columns:1fr 1fr}}
+@page{size:A4 landscape;margin:4mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{background:#fff}.tw{max-height:330px!important}.wrap{width:1500px;max-width:none;padding:0;zoom:.58}.filters .btn,.ms .pn,.card .desc{display:none!important}.card,.kpi,header.hd,footer,.filters{box-shadow:none;border:1px solid var(--line)}.tw{overflow:hidden}.grid{grid-template-columns:1fr .92fr 1.25fr!important}.grid.g2{grid-template-columns:1.25fr 1fr!important}.kpis{grid-template-columns:repeat(6,1fr)!important}.card,.kpi{break-inside:avoid}}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.tabs button{font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.grid.g3{grid-template-columns:1fr 1fr 1fr}
+.grid.g2e{grid-template-columns:1fr 1fr}
+.hl{margin:0;padding-left:18px;font-size:12.5px;line-height:1.55}
+.hl li{margin-bottom:4px}
+.hl b{color:var(--teal-dark)}
+.note{font-size:11px;color:var(--muted-2);margin-top:6px}
+@media (max-width:1300px){.grid.g3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.grid.g3,.grid.g2e{grid-template-columns:1fr}}
+@media (max-width:520px){.kpis{grid-template-columns:1fr}.kpi .ic{width:40px;height:40px}.kpi .vl{font-size:22px}}
+</style></head>
+<body><div class="wrap">
+<header class="hd"><div class="badge">R$</div><div class="tt"><h1>Estatísticas Monetárias e de Crédito — SFN</h1><div class="sub">Fonte: <b>BCB / Nota de Estatísticas Monetárias e de Crédito</b> e <b>SGS</b> · 2024 a 2026 | <span id="subsel"></span></div></div>
+<div class="ref"><small>DADOS DE REFERÊNCIA</small><span id="refdt"></span></div></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="filters" id="filters"></div>
+<div class="kpis" id="kpis"></div>
+<div id="body"></div>
+<footer id="foot"></footer>
+</div>
+<script>/* ===== Núcleo comum dos painéis BCB (sem dependências externas, exceto xlsx-js-style embutido) ===== */
+const PAL=["#008f7e","#ef8d3b","#667bd8","#80b918","#d85b73","#c9a000","#2b8fd6","#8a989d"];
+const $=s=>document.querySelector(s);
+const NBSP=' ';
+const nf=(v,d=0)=>v==null||isNaN(v)?"—":Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtInt=v=>nf(v,0);
+const fmtDec=(v,d=1)=>nf(v,d);
+const fmtPct=(v,d=1)=>v==null||isNaN(v)?"—":nf(v,d)+"%";
+/* valores de entrada em R$ milhões */
+const fmtMi=v=>{if(v==null||isNaN(v))return"—";const a=Math.abs(v);if(a>=1e6)return"R$"+NBSP+nf(v/1e6,2)+" tri";if(a>=1e3)return"R$"+NBSP+nf(v/1e3,1)+" bi";return"R$"+NBSP+nf(v,0)+" mi"};
+const fmtAx=v=>{const a=Math.abs(v);if(a>=1e6)return nf(v/1e6,a%1e6?1:0)+" tri";if(a>=1e3)return nf(v/1e3,0)+" bi";return nf(v,0)+(a?" mi":"")};
+const fmtVar=(v,d=1)=>v==null||!isFinite(v)?"—":(v>=0?'<span class="up">▲ +':'<span class="dn">▼ ')+nf(Math.abs(v),d)+"%</span>";
+const fmtPP=(v,d=1)=>v==null||!isFinite(v)?"—":(v>=0?'<span class="up">▲ +':'<span class="dn">▼ −')+nf(Math.abs(v),d)+" p.p.</span>";
+const varPct=(a,b)=>a==null||b==null||!b?null:(a/b-1)*100;
+const div=(a,b)=>a==null||b==null||!b?null:a/b*100;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ICON={
+ bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 21h20M12 3l9 5H3z"/></svg>',
+ coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+ pie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.3-5.5 6.5-5.5s5.9 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2 .4 3.5 2 4 4.5"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+ list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+ pct:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
+};
+function card(id,icon,title,n,desc){return `<section class="card" id="${id}"><div class="ch"><div class="ci">${ICON[icon]||ICON.chart}</div><h2>${title}</h2><span class="n">${n||""}</span></div>${desc?`<div class="desc">${desc}</div>`:""}<div class="cb"></div></section>`}
+function kpiHTML(k){return `<div class="kpi" style="--c:${k.c||'var(--teal)'}"><div class="ic">${ICON[k.icon]||ICON.chart}</div><div><div class="lb">${k.l}</div><div class="vl">${k.v}</div><div class="nt">${k.n||""}</div></div></div>`}
+function renderKPIs(el,ks){el.innerHTML=ks.map(kpiHTML).join("")}
+
+/* ---------- tooltip ---------- */
+const TIP=document.createElement("div");TIP.className="tip";document.addEventListener("DOMContentLoaded",()=>document.body.appendChild(TIP));
+function showTip(e,html){TIP.innerHTML=html;TIP.style.display="block";const w=TIP.offsetWidth,h=TIP.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;TIP.style.left=x+"px";TIP.style.top=y+"px"}
+function hideTip(){TIP.style.display="none"}
+
+/* ---------- escala "bonita" ---------- */
+function niceTicks(min,max,n=5){if(min===max){max=min+1}const span=max-min;const step0=span/n;const mag=Math.pow(10,Math.floor(Math.log10(step0)));const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=step0);const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step;const t=[];for(let v=lo;v<=hi+step/2;v+=step)t.push(+v.toFixed(10));return t}
+
+/* ---------- gráfico de linhas (1 eixo) ---------- */
+function lineChart(el,{x,series,fmt=fmtDec,afmt,h=230,zero=false,legend=true,band}){
+ afmt=afmt||(fmt===fmtMi?fmtAx:fmt);
+ const hidden=el._hidden||(el._hidden=new Set());
+ const W=Math.max(320,el.clientWidth||520),H=h,m={l:58,r:14,t:10,b:26};
+ const vis=series.filter(s=>!hidden.has(s.name));
+ let vals=vis.flatMap(s=>s.values).filter(v=>v!=null&&isFinite(v));
+ if(band)band.forEach(b=>{if(b)vals.push(b[0],b[1])});
+ if(!vals.length)vals=[0,1];
+ let mn=Math.min(...vals),mx=Math.max(...vals);if(zero)mn=Math.min(0,mn);
+ const tk=niceTicks(mn,mx,4);mn=tk[0];mx=tk[tk.length-1];
+ const X=i=>m.l+(x.length<2?0.5:i/(x.length-1))*(W-m.l-m.r),Y=v=>m.t+(1-(v-mn)/(mx-mn||1))*(H-m.t-m.b);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img"><g class="grid">`;
+ tk.forEach(t=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${m.l-6}" y="${Y(t)+3.5}" text-anchor="end">${afmt(t)}</text>`});
+ s+=`</g>`;
+ const every=Math.ceil(x.length/Math.max(2,Math.floor((W-m.l-m.r)/62)));
+ x.forEach((lb,i)=>{if(i%every===0||(i===x.length-1&&(i%every)>=every*0.75))s+=`<text class="ax" x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(lb)}</text>`});
+ if(band){let p="";band.forEach((b,i)=>{if(b)p+=(p?"L":"M")+X(i)+","+Y(b[1])});for(let i=band.length-1;i>=0;i--){const b=band[i];if(b)p+="L"+X(i)+","+Y(b[0])}if(p)s+=`<path d="${p}Z" fill="${series[0].color}" opacity=".12"/>`}
+ vis.forEach(se=>{let d="",pen=false;se.values.forEach((v,i)=>{if(v==null||!isFinite(v)){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.w||2}" ${se.dash?`stroke-dasharray="${se.dash}"`:""} stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(x.length<=16)se.values.forEach((v,i)=>{if(v!=null&&isFinite(v))s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${se.color}" stroke="#fff" stroke-width="1.5"/>`})});
+ s+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="#9fb6b2" stroke-dasharray="3 3" style="display:none"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" class="hit"/></svg>`;
+ el.innerHTML=(legend&&series.length>1?`<div class="legend">${series.map(se=>`<span data-n="${esc(se.name)}" class="${hidden.has(se.name)?'off':''}"><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>`:"")+s;
+ const svg=el.querySelector("svg"),xh=svg.querySelector(".xh");
+ svg.querySelector(".hit").addEventListener("mousemove",e=>{const r=svg.getBoundingClientRect();const px=(e.clientX-r.left)*W/r.width;let i=Math.round((px-m.l)/((W-m.l-m.r)/Math.max(1,x.length-1)));i=Math.max(0,Math.min(x.length-1,i));xh.setAttribute("x1",X(i));xh.setAttribute("x2",X(i));xh.style.display="";
+  const rows=vis.map(se=>({n:se.name,c:se.color,v:se.values[i]})).sort((a,b)=>(b.v??-1e18)-(a.v??-1e18));
+  showTip(e,`<b>${esc(x[i])}</b>`+rows.map(r=>`<div class="r"><span><i style="background:${r.c}"></i>${esc(r.n)}</span><span>${fmt(r.v)}</span></div>`).join("")+(band&&band[i]?`<div class="r"><span>Faixa P25–P75</span><span>${fmt(band[i][0])} – ${fmt(band[i][1])}</span></div>`:""))});
+ svg.querySelector(".hit").addEventListener("mouseleave",()=>{xh.style.display="none";hideTip()});
+ el.querySelectorAll(".legend span").forEach(sp=>sp.onclick=()=>{const n=sp.dataset.n;hidden.has(n)?hidden.delete(n):hidden.add(n);lineChart(el,{x,series,fmt,afmt,h,zero,legend,band})});
+}
+
+/* ---------- barras verticais agrupadas por período ---------- */
+function columnChart(el,{x,series,fmt=fmtInt,afmt,h=220}){
+ afmt=afmt||(fmt===fmtMi?fmtAx:fmt);
+ const W=Math.max(320,el.clientWidth||520),H=h,m={l:48,r:10,t:10,b:26};
+ const vals=series.flatMap(s=>s.values).filter(v=>v!=null);const tk=niceTicks(0,Math.max(fmt===fmtInt?4:1,...vals),4);const mx=tk[tk.length-1];
+ const gw=(W-m.l-m.r)/x.length,bw=Math.max(3,Math.min(18,(gw-6)/series.length-2));
+ const Y=v=>m.t+(1-v/mx)*(H-m.t-m.b);
+ let s=`<svg viewBox="0 0 ${W} ${H}"><g class="grid">`;tk.forEach(t=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="ax" x="${m.l-6}" y="${Y(t)+3.5}" text-anchor="end">${afmt(t)}</text>`});s+="</g>";
+ const every=Math.ceil(x.length/Math.max(2,Math.floor((W-m.l-m.r)/56)));
+ x.forEach((lb,i)=>{const gx=m.l+i*gw+(gw-series.length*(bw+2))/2;series.forEach((se,j)=>{const v=se.values[i]||0;const y=Y(v),hh=H-m.b-y;if(hh>0)s+=`<path d="M${gx+j*(bw+2)},${H-m.b}V${y+Math.min(3,hh)}q0,-3 3,-3h${bw-6}q3,0 3,3V${H-m.b}Z" fill="${se.color}" data-i="${i}" data-j="${j}"/>`});if(i%every===0)s+=`<text class="ax" x="${m.l+i*gw+gw/2}" y="${H-8}" text-anchor="middle">${esc(lb)}</text>`});
+ s+=`</svg>`;
+ el.innerHTML=(series.length>1?`<div class="legend">${series.map(se=>`<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join("")}</div>`:"")+s;
+ el.querySelectorAll("path[data-i]").forEach(p=>{p.addEventListener("mousemove",e=>{const i=+p.dataset.i;showTip(e,`<b>${esc(x[i])}</b>`+series.map(se=>`<div class="r"><span><i style="background:${se.color}"></i>${esc(se.name)}</span><span>${fmt(se.values[i])}</span></div>`).join(""))});p.addEventListener("mouseleave",hideTip)});
+}
+
+/* ---------- barras horizontais (ranking/composição) ---------- */
+function hbars(el,rows,{fmt=fmtInt,color=PAL[0],sub}={}){const mx=Math.max(...rows.map(r=>Math.abs(r.v||0)),1);
+ el.innerHTML=`<div class="bars">`+rows.map(r=>`<div class="row" title="${esc(r.l)}"><div class="bl">${esc(r.l)}</div><div class="bt"><div style="width:${Math.max(0,(r.v||0)/mx*100)}%;background:${r.c||color}"></div></div><div class="bv">${fmt(r.v)}${sub?`<div style="font-weight:500;font-size:10.5px;color:var(--muted-2)">${sub(r)}</div>`:""}</div></div>`).join("")+`</div>`}
+
+/* ---------- barra de composição 100% ---------- */
+function stack100(el,parts,{fmt=fmtMi}={}){const tot=parts.reduce((a,p)=>a+Math.max(0,p.v||0),0)||1;
+ el.innerHTML=`<div class="stack">`+parts.map((p,i)=>`<div style="width:${Math.max(0,p.v||0)/tot*100}%;background:${p.c||PAL[i%PAL.length]}" title="${esc(p.l)}: ${fmt(p.v)} (${nf((p.v||0)/tot*100,1)}%)"></div>`).join("")+`</div><div class="legend">`+parts.map((p,i)=>`<span><i style="background:${p.c||PAL[i%PAL.length]};height:8px;width:8px;border-radius:50%"></i>${esc(p.l)} <b style="color:var(--text)">${nf((p.v||0)/tot*100,1)}%</b></span>`).join("")+`</div>`}
+
+/* ---------- tabela ordenável ---------- */
+function table(el,{cols,rows,total,sortIdx,desc=true}){
+ el._st=el._st||{i:sortIdx??null,d:desc};const st=el._st;
+ let rs=[...rows];if(st.i!=null){const c=cols[st.i];rs.sort((a,b)=>{const va=c.sv?c.sv(a):c.v(a),vb=c.sv?c.sv(b):c.v(b);if(va==null)return 1;if(vb==null)return -1;return (typeof va==="string"?va.localeCompare(vb,"pt-BR"):va-vb)*(st.d?-1:1)})}
+ el.innerHTML=`<div class="tw"><table class="t"><thead><tr>${cols.map((c,i)=>`<th data-i="${i}">${c.h}${st.i===i?(st.d?" ▾":" ▴"):""}</th>`).join("")}</tr></thead><tbody>`+
+ rs.map(r=>`<tr>${cols.map((c,i)=>`<td class="${i===0||c.l?'l':''}" ${i===0?`title="${esc(c.v(r))}"`:""}>${c.f?c.f(c.v(r),r):esc(c.v(r))}</td>`).join("")}</tr>`).join("")+
+ (total?`<tr class="tot">${cols.map((c,i)=>`<td class="${i===0?'l':''}">${c.f?c.f(c.v(total),total):esc(c.v(total))}</td>`).join("")}</tr>`:"")+`</tbody></table></div>`;
+ el.querySelectorAll("th").forEach(th=>th.onclick=()=>{const i=+th.dataset.i;if(st.i===i)st.d=!st.d;else{st.i=i;st.d=true}table(el,{cols,rows,total})});
+}
+
+/* ---------- multi-select com checkboxes ---------- */
+function multiSelect(el,{items,label,onChange,search}){
+ el.className="ms";el.innerHTML=`<button type="button"></button><div class="pn">${search?`<input type="search" class="msq" placeholder="Buscar..." style="width:100%;font:inherit;font-size:12px;padding:5px 7px;border:1px solid var(--line-strong);border-radius:6px;margin-bottom:4px">`:""}<label class="all"><input type="checkbox" data-all> Selecionar todas</label>${items.map(it=>`<label data-t="${esc((it.l+" "+(it.s||"")).toUpperCase())}"><input type="checkbox" value="${esc(it.v)}"> ${esc(it.l)}</label>`).join("")}</div>`;
+ const q=el.querySelector(".msq");if(q)q.oninput=()=>{const t=q.value.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");el.querySelectorAll(".pn label[data-t]").forEach(l=>l.style.display=l.dataset.t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(t)?"":"none")};
+ const btn=el.querySelector("button"),boxes=[...el.querySelectorAll("input[value]")],all=el.querySelector("[data-all]");
+ const sel=()=>boxes.filter(b=>b.checked).map(b=>b.value);
+ const upd=()=>{const s=sel();btn.textContent=s.length===0?label:s.length===1?items.find(i=>i.v===s[0]).l:s.length+" selecionados";all.checked=s.length===boxes.length;onChange(s)};
+ btn.onclick=e=>{e.stopPropagation();el.classList.toggle("open")};el.querySelector(".pn").onclick=e=>e.stopPropagation();
+ document.addEventListener("click",()=>el.classList.remove("open"));
+ boxes.forEach(b=>b.onchange=upd);all.onchange=()=>{boxes.forEach(b=>{if(b.parentElement.style.display!=="none")b.checked=all.checked});upd()};
+ btn.textContent=label;el.set=v=>{boxes.forEach(b=>b.checked=v.includes(b.value));upd()};el.get=sel;
+}
+
+/* ---------- exportação Excel (xlsx-js-style) ---------- */
+function exportXLSX({titulo,params,cols,rows,arquivo,totalRow}){
+ if(typeof XLSX==="undefined"){alert("Biblioteca de exportação indisponível.");return}
+ const aoa=[[titulo],[]];params.forEach(p=>aoa.push([p[0],p[1]]));aoa.push([]);const hr=aoa.length;aoa.push(cols.map(c=>c.h));
+ rows.forEach(r=>aoa.push(cols.map(c=>c.x?c.x(r):c.v(r))));if(totalRow)aoa.push(cols.map(c=>c.x?c.x(totalRow):c.v(totalRow)));
+ const ws=XLSX.utils.aoa_to_sheet(aoa);const n=cols.length;ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:n-1}}];ws["!cols"]=cols.map((c,i)=>({wch:i===0?42:Math.max(12,c.h.length+2)}));
+ const F={name:"Segoe UI",sz:9};const B={top:{style:"thin",color:{rgb:"D7E7E4"}},bottom:{style:"thin",color:{rgb:"D7E7E4"}}};
+ const set=(r,c,s)=>{const a=XLSX.utils.encode_cell({r,c});if(!ws[a])ws[a]={t:"s",v:""};ws[a].s=s};
+ for(let c=0;c<n;c++)set(0,c,{font:{name:"Segoe UI",sz:13,bold:true,color:{rgb:"C9D200"}},fill:{fgColor:{rgb:"003641"}}});
+ params.forEach((p,i)=>{for(let c=0;c<2;c++)set(2+i,c,{font:{...F,bold:c===0},fill:{fgColor:{rgb:"E8F5F4"}}})});
+ for(let c=0;c<n;c++)set(hr,c,{font:{...F,bold:true,color:{rgb:"FFFFFF"}},fill:{fgColor:{rgb:"003641"}},alignment:{horizontal:"center",wrapText:true}});
+ rows.forEach((r,i)=>{for(let c=0;c<n;c++){const a=XLSX.utils.encode_cell({r:hr+1+i,c});if(!ws[a])continue;ws[a].s={font:F,fill:{fgColor:{rgb:i%2?"F0FAF9":"FFFFFF"}},border:B,numFmt:cols[c].z||undefined}}});
+ if(totalRow){const rr=hr+1+rows.length;for(let c=0;c<n;c++){const a=XLSX.utils.encode_cell({r:rr,c});if(!ws[a])continue;ws[a].s={font:{...F,bold:true},fill:{fgColor:{rgb:"FFFDE6"}},border:{top:{style:"thin",color:{rgb:"C9D200"}},bottom:{style:"thin",color:{rgb:"C9D200"}}},numFmt:cols[c].z||undefined}}}
+ ws["!freeze"]={xSplit:0,ySplit:hr+1};ws["!views"]=[{state:"frozen",ySplit:hr+1}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Indicadores");
+ XLSX.writeFile(wb,arquivo.replace(/[^\w\-.À-ú ]/g,"_")+"_"+new Date().toISOString().slice(0,10)+".xlsx");
+}
+let _rsz;window.addEventListener("resize",()=>{clearTimeout(_rsz);_rsz=setTimeout(()=>window.render&&window.render(),150)});
+window.addEventListener("beforeprint",()=>window.render&&window.render());
+</script>
+<script>
+/*__DADOS_INICIO__*/const DADOS = {"meses":["2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"sgs":{"saldo_T_T":20539,"saldo_T_PJ":20540,"saldo_T_PF":20541,"saldo_L_T":20542,"saldo_L_PJ":20543,"saldo_L_PF":20570,"saldo_D_T":20593,"saldo_D_PJ":20594,"saldo_D_PF":20606,"conc_T_T":20631,"conc_T_PJ":20632,"conc_T_PF":20633,"conc_L_T":20634,"conc_L_PJ":20635,"conc_L_PF":20662,"conc_D_T":20685,"conc_D_PJ":20686,"conc_D_PF":20698,"taxa_T_T":20714,"taxa_T_PJ":20715,"taxa_T_PF":20716,"taxa_L_T":20717,"taxa_L_PJ":20718,"taxa_L_PF":20740,"taxa_D_T":20756,"taxa_D_PJ":20757,"taxa_D_PF":20768,"inad_T_T":21082,"inad_T_PJ":21083,"inad_T_PF":21084,"inad_L_T":21085,"inad_L_PJ":21086,"inad_L_PF":21112,"inad_D_T":21132,"inad_D_PJ":21133,"inad_D_PF":21145,"spread_T_T":20783,"spread_T_PJ":20784,"spread_T_PF":20785,"spread_L_T":20786,"icc_T_T":25351,"icc_T_PJ":25352,"icc_T_PF":25353,"icc_L_T":25354,"pib":20622,"amp_T":28183,"amp_PJ":28185,"endiv":29037,"endiv_sh":29038,"compr":29034,"compr_sh":29035,"base":1788,"pmpp":27789,"dv":27790,"m1":27791,"m2":27810,"m3":27813,"m4":27815,"selic":432},"s":{"saldo_T_T":[5373231,5370950,5424811,5426307,5453708,5479459,5484871,5559063,5625945,5653808,5711103,5805157,5794707,5815954,5899742,5915538,5953960,6041898,6069205,6135298,6216528,6275117,6365690,6464602,6465016,6511444,6576464,6623948,6666287,6703663,6733209,6774436,6852705,6923886,7004223,7137252,7130762,7157783,7240557,7259766,7305322,7353727,7362252,7412361,7437699,7466155],"saldo_T_PJ":[2151399,2136105,2154900,2145000,2145530,2169613,2153541,2172658,2215175,2204808,2220766,2283485,2234362,2235302,2285775,2268879,2278309,2336858,2323362,2344397,2384828,2397533,2436022,2499177,2451957,2477151,2498262,2512426,2532708,2547693,2544400,2546265,2589817,2597630,2616902,2701735,2654220,2656484,2687535,2685397,2708154,2750759,2729062,2731883,2749850,2747382],"saldo_T_PF":[3221831,3234845,3269910,3281308,3308178,3309846,3331330,3386405,3410769,3449000,3490337,3521672,3560345,3580652,3613967,3646659,3675652,3705041,3745844,3790900,3831700,3877584,3929668,3965425,4013059,4034293,4078202,4111522,4133579,4155970,4188808,4228171,4262888,4326256,4387321,4435517,4476542,4501299,4553022,4574368,4597168,4602967,4633191,4680478,4687849,4718773],"saldo_L_T":[3208060,3191694,3227214,3223698,3241650,3254643,3238612,3260911,3297546,3296559,3325020,3394784,3368994,3377168,3440165,3442038,3461663,3526154,3537112,3569545,3622927,3644123,3702793,3769636,3747914,3764841,3809483,3827623,3861062,3870928,3877616,3895993,3932644,3966159,4013296,4097475,4064226,4065437,4114836,4114078,4135833,4157201,4137216,4154677,4177328,4179572],"saldo_L_PJ":[1414187,1397920,1417228,1405395,1399452,1422529,1397908,1398358,1433015,1410714,1414347,1472416,1421476,1423312,1470733,1452275,1453046,1501747,1484623,1497742,1535164,1528367,1553346,1602704,1550575,1563912,1579508,1573232,1590252,1587531,1567774,1567679,1585934,1575298,1583643,1638735,1585389,1580939,1596757,1586155,1592862,1621469,1585565,1577667,1595012,1583474],"saldo_L_PF":[1793873,1793773,1809985,1818303,1842198,1832115,1840704,1862553,1864531,1885845,1910673,1922367,1947518,1953857,1969433,1989763,2008616,2024407,2052490,2071804,2087763,2115756,2149448,2166932,2197338,2200929,2229975,2254391,2270810,2283397,2309843,2328314,2346710,2390860,2429018,2458626,2478728,2484498,2518125,2527970,2542971,2535732,2551651,2577010,2582316,2596098],"saldo_D_T":[2165171,2179257,2197597,2202609,2212059,2224815,2246259,2298152,2328398,2357249,2386083,2410374,2425713,2438786,2459577,2473500,2492298,2515745,2532093,2565752,2593601,2630994,2662897,2694966,2717102,2746603,2766981,2796325,2805225,2832735,2855592,2878443,2920061,2957727,2990927,3039777,3066536,3092346,3125721,3145688,3169489,3196525,3225037,3257684,3260371,3286582],"saldo_D_PJ":[737212,738185,737672,739605,746078,747084,755632,774300,782160,794094,806419,811069,812886,811990,815043,816604,825262,835111,838739,846656,849664,869166,882677,896473,901382,913239,918754,939194,942456,960161,976627,978586,1003883,1022331,1033259,1063000,1068831,1075545,1090778,1099242,1115293,1129290,1143497,1154216,1154838,1163908],"saldo_D_PF":[1427959,1441072,1459925,1463005,1465981,1477731,1490627,1523852,1546238,1563155,1579664,1599305,1612827,1626796,1644534,1656896,1667035,1680634,1693354,1719096,1743936,1761828,1780220,1798493,1815720,1833364,1848228,1857131,1862769,1872574,1878966,1899857,1916178,1935396,1957668,1976777,1997705,2016801,2034943,2046446,2054197,2067236,2081540,2103468,2105532,2122674],"conc_T_T":[474887,429117,536836,445177,515946,525737,499759,557367,547613,541900,552939,597771,534315,505789,569569,568430,575116,594147,620348,627050,639146,649340,620293,699427,591893,590966,620474,644574,648239,641196,649848,643637,700052,691661,652949,804310,649474,610505,742227,692959,701351,748337,730733,736151,735353,703931],"conc_T_PJ":[202203,185439,247408,189555,224848,243489,207839,234528,246787,229029,235702,286894,219926,214350,264161,247448,245576,280315,268876,279944,291116,290629,277465,340808,254132,262741,283032,295572,300034,291040,284467,276003,321483,298284,274299,396721,285024,272549,344943,314249,324375,362748,329475,337783,343237,309969],"conc_T_PF":[272683,243678,289428,255622,291098,282248,291920,322838,300826,312870,317236,310877,314388,291440,305408,320982,329539,313832,351472,347106,348030,358711,342829,358619,337762,328225,337442,349001,348206,350156,365381,367634,378569,393377,378650,407588,364450,337956,397284,378710,376976,385589,401258,398368,392116,393962],"conc_L_T":[433068,391107,479935,402867,462767,472450,432813,464139,474207,471513,494072,536395,487782,459216,509080,510751,514431,531711,555152,541960,562186,567716,556507,627758,540802,530004,561467,573647,579655,573132,577582,561243,611116,610784,584422,716865,593647,555940,667750,628394,626260,668392,650820,651706,662735,628876],"conc_L_PJ":[189966,173305,228136,176326,206957,226205,185137,202176,224910,205048,217204,264801,205882,201835,242434,229873,226296,257354,249839,251326,268535,257931,253835,311236,238026,237622,259942,263693,271733,265060,255204,243240,282906,265797,246563,353509,261866,251477,314922,289643,292813,330043,296316,303678,314986,281866],"conc_L_PF":[243102,217802,251799,226541,255810,246244,247676,261963,249298,266465,276869,271593,281901,257380,266646,280878,288135,274357,305313,290634,293651,309785,302672,316521,302776,292382,301525,309954,307922,308072,322378,318002,328210,344987,337859,363356,331781,304463,352829,338751,333447,338350,354504,348028,347749,347010],"conc_D_T":[41819,38010,56901,42310,53179,53287,66946,93228,73406,70386,58867,61376,46532,46573,60489,57679,60685,62436,65195,85090,76960,81624,63786,71669,51091,60962,59007,70926,68584,68064,72266,82394,88936,80878,68526,87445,55827,54565,74476,64565,75091,79945,79913,84445,72618,75055],"conc_D_PJ":[12238,12134,19272,13229,17891,17283,22702,32353,21878,23982,18499,22092,14045,12514,21728,17575,19281,22961,19036,28618,22581,32698,23629,29572,16105,25119,23090,31879,28300,25980,29263,32762,38577,32487,27736,43212,23158,21072,30021,24606,31563,32705,33159,34106,28251,28103],"conc_D_PF":[29581,25876,37629,29081,35288,36004,44244,60875,51528,46405,40368,39284,32487,34059,38762,40104,41404,39475,46159,56472,54379,48926,40156,42098,34986,35843,35917,39047,40284,42085,43003,49632,50359,48390,40791,44233,32669,33493,44455,39959,43528,47239,46754,50340,44367,46952],"taxa_T_T":[30.54,30.48,30.99,31.62,31.63,30.85,30.43,29.92,29.66,29.24,29.01,28.14,28,27.85,28.14,27.86,27.75,27.81,27.74,27.59,27.49,27.94,28.45,28.5,29.88,30.53,31.34,31.63,31.7,31.85,31.75,31.87,31.47,32.04,32.2,31.87,32.45,32.63,32.84,33.36,32.97,32.63,32.06,32.22,32.38,32.93],"taxa_T_PJ":[21.8,20.87,21.05,20.87,20.61,19.62,19.46,19.14,19.52,19.52,19.03,18.09,19.47,18.69,18.56,18.22,17.89,18.09,18.13,18.13,17.45,18.64,19.04,19.05,21.18,20.48,21.81,21.49,20.99,21.06,21.59,21.5,20.55,21.66,20.43,19.9,20.99,20.79,21.12,21.72,21.24,20.74,20.8,19.65,19.4,21.29],"taxa_T_PF":[35.27,35.59,36.2,37.2,37.28,36.59,36.03,35.37,34.82,34.18,34,33.2,32.25,32.34,32.84,32.6,32.53,32.54,32.42,32.12,32.3,32.4,32.94,33.07,34.03,35.33,35.83,36.41,36.63,36.84,36.41,36.6,36.5,36.79,37.89,37.73,38.03,38.34,38.45,38.93,38.56,38.34,37.46,38.16,38.54,38.4],"taxa_L_T":[42.42,43.05,43.39,44.46,44.23,43.4,43.04,42.72,42.53,42,41.72,40.59,40.27,40.27,40.44,40.2,39.98,39.97,39.84,39.72,39.78,40.17,40.86,40.74,42.42,43.96,44.05,45.19,45.82,46.12,45.89,46.16,45.75,46.47,47.66,46.88,47.95,48.59,48.47,49.35,48.97,48.49,47.74,48.45,49.02,49.45],"taxa_L_PJ":[24.93,23.78,23.82,23.52,23.53,22.75,23,22.57,22.94,22.96,22.39,21.05,22.52,21.57,21.07,21.34,20.71,20.77,21.14,21.01,20.58,21.38,21.65,21.73,24.13,23.77,23.47,24.21,24.17,24.29,25.02,24.93,24.23,25.08,24.5,23.53,25.03,24.71,24.85,24.85,24.93,24.33,25.15,24.02,24.43,25.08],"taxa_L_PF":[55.35,56.98,57.39,59.25,58.6,57.79,56.97,56.52,56.06,55.13,54.76,53.94,52.25,52.66,53.36,52.82,52.62,52.61,52.19,51.79,52.26,52.39,53.16,53.11,54.22,56.82,57.08,58.31,58.98,59.4,58.44,58.79,58.66,59.16,61.08,60.5,61.23,62.12,61.72,62.98,62.19,61.93,60.3,61.74,62.38,62.57],"taxa_D_T":[11.68,10.79,11.6,11.62,11.96,11.5,11.23,10.8,10.53,10.38,10.32,9.86,10.14,9.89,10.36,9.98,10.14,10.4,10.25,10.2,9.86,10.45,10.51,10.69,11.91,10.97,12.85,12.21,11.8,11.64,11.88,11.7,11.16,11.62,11.47,11.75,11.85,11.75,12.34,12.57,12.31,12.23,12.09,11.7,11.35,12.12],"taxa_D_PJ":[12.77,12.62,13.17,13.36,12.39,10.88,9.75,10.14,10.52,10.55,10.44,10.48,11.7,11.4,12.19,10.2,10.78,11.37,10.41,10.91,9.58,11.76,12.53,12.25,13.78,12.22,17.63,14.86,13.53,13.48,13.67,13.59,12.02,13.91,13.05,13.38,13.83,14.13,14.77,16.5,15.22,14.87,13.82,12.73,11.5,15.4],"taxa_D_PF":[11.35,10.24,11.14,11.11,11.84,11.68,11.66,11,10.54,10.34,10.28,9.67,9.67,9.45,9.82,9.92,9.95,10.11,10.21,9.99,9.94,10.07,9.92,10.23,11.37,10.6,11.48,11.43,11.3,11.09,11.35,11.14,10.91,10.94,10.88,11.13,11.1,10.84,11.41,11.05,11.17,11.2,11.4,11.3,11.29,10.83],"inad_T_T":[3.24,3.36,3.35,3.54,3.65,3.61,3.63,3.61,3.54,3.56,3.53,3.29,3.38,3.38,3.33,3.37,3.43,3.29,3.3,3.33,3.34,3.3,3.27,3.08,3.34,3.41,3.44,3.67,3.72,3.75,3.96,4.14,4.09,4.18,4.24,4.2,4.44,4.64,4.52,4.64,4.75,4.59,4.88,5.05,4.99,5.1],"inad_T_PJ":[1.94,2.17,2.2,2.45,2.58,2.63,2.73,2.82,2.82,2.92,2.99,2.59,2.77,2.76,2.71,2.76,2.8,2.64,2.52,2.55,2.56,2.52,2.5,2.21,2.43,2.52,2.49,2.72,2.67,2.67,2.79,2.85,2.77,2.82,2.75,2.7,2.87,3.07,3.06,3.15,3.25,3.18,3.32,3.36,3.3,3.32],"inad_T_PF":[4.11,4.16,4.11,4.26,4.35,4.25,4.22,4.12,4,3.97,3.88,3.75,3.76,3.76,3.71,3.75,3.82,3.71,3.78,3.82,3.83,3.79,3.75,3.63,3.89,3.96,4.03,4.25,4.36,4.41,4.66,4.92,4.89,4.99,5.12,5.12,5.38,5.56,5.39,5.51,5.63,5.43,5.8,6.04,5.99,6.13],"inad_L_T":[4.53,4.59,4.59,4.84,5.01,4.99,5.03,5.04,4.96,5.03,4.99,4.68,4.8,4.77,4.67,4.75,4.8,4.64,4.62,4.63,4.63,4.56,4.47,4.28,4.66,4.75,4.79,5.09,5.18,5.27,5.51,5.69,5.59,5.61,5.61,5.63,5.84,6.09,5.96,6.08,6.23,6.06,6.42,6.63,6.61,6.7],"inad_L_PJ":[2.38,2.46,2.54,2.9,3.1,3.15,3.34,3.5,3.52,3.67,3.75,3.31,3.57,3.56,3.45,3.54,3.54,3.36,3.2,3.22,3.19,3.14,3.09,2.77,3.12,3.26,3.2,3.48,3.48,3.51,3.71,3.78,3.65,3.72,3.57,3.49,3.76,4.01,3.92,4.01,4.11,3.99,4.21,4.34,4.2,4.25],"inad_L_PF":[6.22,6.25,6.19,6.35,6.47,6.42,6.31,6.2,6.07,6.05,5.91,5.73,5.7,5.66,5.58,5.63,5.72,5.59,5.65,5.65,5.69,5.59,5.47,5.4,5.74,5.81,5.91,6.21,6.38,6.5,6.73,6.97,6.89,6.86,6.94,7.06,7.17,7.42,7.25,7.37,7.56,7.38,7.79,8.03,8.1,8.2],"inad_D_T":[1.34,1.57,1.53,1.64,1.66,1.58,1.62,1.58,1.52,1.51,1.5,1.33,1.41,1.45,1.45,1.45,1.51,1.41,1.45,1.53,1.53,1.56,1.6,1.4,1.51,1.58,1.59,1.72,1.7,1.67,1.85,2.05,2.07,2.25,2.39,2.28,2.6,2.73,2.64,2.75,2.8,2.68,2.91,3.04,2.93,3.06],"inad_D_PJ":[1.1,1.6,1.56,1.6,1.61,1.62,1.61,1.58,1.55,1.6,1.66,1.26,1.36,1.36,1.38,1.38,1.5,1.35,1.33,1.36,1.41,1.43,1.46,1.22,1.23,1.26,1.27,1.45,1.3,1.3,1.33,1.36,1.39,1.44,1.5,1.48,1.56,1.71,1.79,1.91,2.01,2.02,2.09,2.02,2.05,2.06],"inad_D_PF":[1.46,1.56,1.52,1.66,1.68,1.56,1.63,1.58,1.51,1.46,1.42,1.36,1.43,1.49,1.48,1.49,1.52,1.44,1.51,1.61,1.6,1.62,1.67,1.5,1.65,1.74,1.75,1.86,1.9,1.86,2.12,2.4,2.43,2.68,2.87,2.71,3.15,3.27,3.09,3.2,3.23,3.03,3.37,3.6,3.4,3.61],"spread_T_T":[19.79,20.19,20.3,21.29,21.42,21.17,20.93,20.6,20.36,19.91,19.95,19.47,19.28,19.29,19.34,19.06,18.8,18.54,18.53,18.46,18.28,18.28,18.43,17.62,18.5,19.52,19.55,20.2,20.51,20.74,20.57,20.77,20.53,20.9,21.23,20.87,21.42,21.81,21.54,22.07,21.64,21.16,20.85,21.14,21.64,22.15],"spread_T_PJ":[10.01,9.2,9.21,9.21,9.36,9.24,9.56,9.26,9.45,9.37,9.19,8.5,9.68,9.1,8.55,8.58,8.08,7.78,8.02,7.96,7.44,7.94,7.73,6.97,8.7,8.25,8.23,8.53,8.55,8.84,9.4,9.33,8.8,9.32,8.48,7.85,8.87,8.81,8.45,8.84,8.49,8.01,8.72,7.72,8.14,9.13],"spread_T_PF":[25.09,26.04,26.12,27.56,27.61,27.26,26.74,26.34,25.91,25.26,25.33,24.98,24.07,24.29,24.64,24.22,24.01,23.78,23.65,23.49,23.47,23.24,23.54,22.77,23.18,24.9,24.89,25.7,26.01,26.24,25.69,25.98,25.93,26.2,27.4,27.25,27.52,28.07,27.81,28.41,27.9,27.48,26.68,27.48,28.05,28.27],"spread_L_T":[29.53,30.45,30.59,32.05,32.13,31.89,31.77,31.54,31.23,30.5,30.7,30.04,29.8,29.84,30.05,29.44,29.08,28.7,28.53,28.57,28.32,28.26,28.46,27.16,28.38,29.95,29.87,31.2,32.05,32.34,32.1,32.44,32.1,32.78,34.18,33.3,34.45,35.32,34.78,35.8,35.26,34.49,33.87,34.67,35.56,36.39],"icc_T_T":[21.67,21.98,21.96,22.28,22.34,22.22,22.15,22.16,22.04,21.99,21.92,21.57,21.81,21.89,21.87,21.89,21.72,21.72,21.67,21.67,21.73,21.65,21.66,21.48,21.99,22.28,22.55,22.87,22.98,23.18,23.21,23.39,23.51,23.67,23.78,23.48,23.91,24.22,24.1,24.28,24.24,24.18,24.06,24.16,24.29,24.28],"icc_T_PJ":[16.1,16.1,16.28,16.38,16.37,16.49,16.46,16.52,16.64,16.53,16.55,16.29,16.65,16.47,16.5,16.32,16.07,16.09,16,15.99,16.04,15.92,15.96,15.94,16.35,16.5,16.71,16.89,16.98,17.22,17.18,17.27,17.4,17.36,17.5,17.29,17.56,17.5,17.49,17.58,17.5,17.59,17.42,17.25,17.34,17.34],"icc_T_PF":[25.52,26.01,25.85,26.28,26.36,26.12,25.97,25.92,25.67,25.59,25.45,25.11,25.15,25.38,25.38,25.47,25.35,25.4,25.31,25.31,25.4,25.32,25.32,25.1,25.57,25.96,26.26,26.67,26.79,26.97,27.01,27.21,27.36,27.6,27.66,27.39,27.83,28.35,28.16,28.38,28.38,28.28,28.14,28.36,28.55,28.48],"icc_L_T":[31.01,31.65,31.53,32.08,32.11,31.86,31.85,31.99,31.76,31.78,31.66,30.9,31.47,31.63,31.48,31.56,31.26,31.15,31.08,31.12,31.17,31.08,31.05,30.63,31.68,32.24,32.63,33.21,33.31,33.71,33.79,34.12,34.37,34.67,34.85,34.2,35.19,35.85,35.58,35.98,35.9,35.78,35.69,35.94,36.16,36.2],"pib":[52.85,52.43,52.46,52.08,51.99,51.93,51.73,52.14,52.48,52.39,52.52,53.05,52.56,52.41,53.02,52.77,52.86,53.31,53.09,53.34,53.68,53.76,54.27,54.88,54.58,54.55,54.63,54.59,54.51,54.48,54.38,54.44,54.71,55,55.35,56.03,55.67,55.64,55.85,55.68,55.74,55.75,55.52,55.61,55.51,55.46],"amp_T":[14786806,14919477,15021559,15144520,15194680,15326544,15287106,15574929,15529680,15669391,15882053,16197664,16160896,16365035,16572636,16735842,17057720,17452314,17681062,17674360,17648708,17928079,18289808,18662424,18484363,18816768,18874709,19016094,19177357,19382731,19548132,19770659,19824720,20113680,20422444,20853746,20799606,21043279,20986194,21156134,21499341,21887755,21857669,21956093,22093220,22300471],"amp_PJ":[5313609,5313731,5368321,5370627,5398558,5422161,5429673,5501220,5561805,5592431,5646840,5730565,5721550,5743274,5821395,5837614,5875508,5956770,5985383,6046040,6121874,6177943,6264972,6352359,6357848,6398326,6454757,6504157,6546710,6576874,6605291,6647678,6719177,6792748,6872486,7001852,6998637,7024839,7092841,7114309,7157347,7194671,7212447,7266981,7291236,7318293],"endiv":[49.11,48.78,48.7,48.6,48.91,48.46,48.06,48.25,48.14,48.2,48.19,47.75,47.96,47.93,47.79,47.66,47.61,47.7,47.93,48.14,48.14,48.19,48.33,48.45,48.64,48.6,48.87,48.93,48.87,48.82,48.78,48.93,49.11,49.46,49.63,49.7,49.92,49.81,49.85,49.88,49.82,49.66,49.93,50.07,50.02,null],"endiv_sh":[31.2,30.94,30.81,30.7,30.9,30.49,30.16,30.31,30.14,30.18,30.19,29.86,30.13,30.11,29.99,29.9,29.84,29.85,30.03,30.15,30.12,30.17,30.28,30.3,30.52,30.45,30.62,30.68,30.58,30.53,30.52,30.61,30.69,30.99,31.13,31.16,31.35,31.24,31.24,31.19,31.05,30.78,30.86,30.93,30.84,null],"compr":[27.67,27.69,27.71,27.81,27.96,27.78,27.33,26.89,26.78,26.79,26.49,25.84,25.72,25.83,26.13,26.13,26.02,26.38,26.53,26.73,26.49,26.39,26.39,26.8,26.71,26.85,26.96,27.12,27.19,27.17,27.32,27.55,27.77,27.92,27.89,28.09,28.23,28.27,28.24,28.38,28.47,28.68,28.82,28.93,29.02,null],"compr_sh":[25.56,25.63,25.64,25.71,25.85,25.73,25.3,24.89,24.72,24.7,24.42,23.66,23.6,23.78,24.01,24.01,23.91,24.34,24.47,24.64,24.39,24.28,24.28,24.49,24.49,24.62,24.76,24.91,24.99,25.09,25.19,25.41,25.55,25.68,25.66,25.73,25.9,25.97,25.95,26.09,26.16,26.44,26.53,26.62,26.64,null],"base":[413490,403570,413314,410350,396349,403119,394874,399782,404467,397427,405550,422719,404748,414701,417796,406260,436590,436902,432839,434609,429859,437744,436903,451214,439879,440923,443277,435064,452083,451010,443671,438857,429700,431878,430543,447097,450382,449226,438897,437888,427807,431101,432552,432655,434923,438019],"pmpp":[283056,280330,276863,274869,273946,282077,283868,278672,277683,276760,278927,291881,280942,279635,280122,282362,291721,289923,296542,296781,299765,296162,297585,307989,302888,301178,297620,299767,305423,309113,310724,311345,309012,309532,311603,325030,318941,318221,319910,323534,330793,336145,336165,334437,335356,334123],"dv":[312462,319492,323549,326479,314584,315726,311282,318454,315874,310235,327008,352478,316834,319493,325227,336967,343354,357211,343779,352662,347181,327884,340341,369286,315381,326445,326990,335783,327610,329096,314212,318300,324839,302292,315278,340570,303075,309613,311597,322511,320326,327713,307882,318480,316258,316565],"m1":[595518,599821,600412,601348,588530,597803,595150,597126,593557,586995,605934,644359,597776,599128,605349,619329,635075,647134,640322,649442,646947,624046,637926,677276,618270,627623,624610,635550,633034,638209,624936,629645,633851,611824,626881,665600,622016,627834,631507,646045,651118,663858,644048,652917,651614,650688],"m2":[5034002,5094021,5227112,5256116,5332969,5433487,5480967,5581020,5643662,5689464,5758584,5904636,5841201,5867783,5969478,6010176,6101542,6241082,6298320,6361259,6372576,6418306,6498143,6658393,6544050,6651269,6708973,6777977,6872179,6946524,7016392,7081984,7160699,7193941,7240094,7393639,7290499,7335073,7424619,7494978,7606418,7720485,7737573,7804839,7876588,7910949],"m3":[9649836,9732517,9926240,10004442,10033043,10228434,10337936,10480750,10561767,10592400,10715736,10848434,10883953,11010182,11200866,11212545,11429815,11597595,11727412,11906609,11905756,11967774,11896215,12100598,12083533,12185906,12350838,12466444,12684314,12774805,12774448,12815297,12989359,13125880,13160584,13310534,13285082,13372216,13520325,13654730,13862071,13996497,14060716,14189658,14252395,14266117],"m4":[10729242,10819965,11004070,11083646,11120819,11248260,11310427,11434015,11609907,11683682,11799648,11939585,11974398,12139510,12309365,12367703,12597524,12815386,12950321,13102858,13150675,13265376,13350581,13484592,13437938,13511317,13649399,13712168,13888288,14039433,14120842,14234319,14459548,14602896,14606730,14815153,14735347,14872492,15141185,15300067,15575157,15767101,15821174,15981462,16060175,16173898],"selic":[13.75,13.75,13.75,13.75,13.75,13.75,13.75,13.25,12.75,12.75,12.25,11.75,11.75,11.25,10.75,10.75,10.5,10.5,10.5,10.5,10.75,10.75,11.25,12.25,13.25,13.25,14.25,14.25,14.75,15,15,15,15,15,15,15,15,15,14.75,14.5,14.5,14.25,14.25,14,13.75,13.75]},"nota":"27/11/2026","gerado":"30/11/2026"};/*__DADOS_FIM__*/
+</script>
+<script>/* Painel 8 — Estatísticas monetárias e de crédito (SFN) */
+const M=DADOS.meses,S=DADOS.s,LAST=M.length-1;
+const lab=m=>{const [y,mm]=m.split("-");return mm+"/"+y};
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const labL=m=>{const [y,mm]=m.split("-");return MES[+mm-1]+"/"+y};
+const I24=M.indexOf("2024-01");
+const ST={tab:"geral",de:I24,ate:LAST,cli:"T",rec:"T"};
+const CLI={T:"Total",PF:"Pessoa física",PJ:"Pessoa jurídica"},REC={T:"Total",L:"Recursos livres",D:"Recursos direcionados"};
+const CC={T:PAL[0],PF:PAL[2],PJ:PAL[3]},RC={T:PAL[0],L:PAL[1],D:PAL[6]};
+const TABS=[["geral","Visão geral"],["credito","Saldo e concessões"],["juros","Juros, spread e ICC"],["inad","Inadimplência"],["familias","Famílias"],["agregados","Agregados monetários"]];
+const K=(ind,rec,cli)=>`${ind}_${rec}_${cli}`;
+const has=k=>!!S[k];
+const v=(k,i)=>S[k]?S[k][i]??null:null;
+const lv=(k,i)=>{for(let j=i;j>=0;j--)if(v(k,j)!=null)return j;return -1};
+const v12=(k,i)=>varPct(v(k,i),v(k,i-12));
+const vm=(k,i)=>varPct(v(k,i),v(k,i-1));
+const ac12=(k,i)=>{if(i<11)return null;let s=0;for(let j=i-11;j<=i;j++){const x=v(k,j);if(x==null)return null;s+=x}return s};
+const fmtPPinv=(x,d=1)=>x==null||!isFinite(x)?"—":(x>0?'<span class="dn">▲ +':'<span class="up">▼ −')+nf(Math.abs(x),d)+" p.p.</span>";
+const pa=x=>nf(x,Math.abs(x%1)>1e-9?1:0)+"%";
+const pp=(x,d=2)=>x==null?"—":fmtDec(x,d)+"%";
+const ppA=x=>x==null?"—":fmtDec(x,2)+"% a.a.";
+const dpp=(a,b,d=2)=>a==null||b==null?null:a-b;
+const R=()=>{const o=[];for(let i=ST.de;i<=ST.ate;i++)o.push(i);return o};
+const X=()=>R().map(i=>lab(M[i]));
+const ser=(name,k,color,f,extra)=>({name,color,values:R().map(i=>f?f(k,i):v(k,i)),...(extra||{})});
+const fallback=(ind)=>{let r=ST.rec,c=ST.cli;if(!has(K(ind,r,c)))c="T";if(!has(K(ind,r,c)))r="T";if(!has(K(ind,r,c)))c=ST.cli;if(!has(K(ind,r,c))){r="T";c="T"}return {k:K(ind,r,c),r,c,exact:r===ST.rec&&c===ST.cli}};
+const fbl=x=>x.r==="T"&&x.c==="T"?"total SFN":x.r==="T"?CLI[x.c].toLowerCase():REC[x.r].toLowerCase()+(x.c==="T"?"":" · "+CLI[x.c].toLowerCase());
+const sel=()=>ST.rec==="T"&&ST.cli==="T"?"Total SFN":REC[ST.rec]+" · "+CLI[ST.cli];
+const selAbbr=(r,c)=>(r==="T"?"":r==="L"?"livres":"direcionados")+(c==="T"?"":(r==="T"?"":" · ")+c);
+
+function buildLayout(){
+ $("#tabs").innerHTML=TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===ST.tab?'on':''}">${t[1]}</button>`).join("");
+ $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ST.tab=b.dataset.t;$("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render()});
+ const opts=M.map((m,i)=>i>=I24?`<option value="${i}">${labL(m)}</option>`:"").join("");
+ $("#filters").innerHTML=`<label>De<select id="fDe">${opts}</select></label><label>Até<select id="fAte">${opts}</select></label>
+ <label>Cliente<select id="fCli"><option value="T">PF e PJ</option><option value="PF">Pessoa física</option><option value="PJ">Pessoa jurídica</option></select></label>
+ <label>Origem dos recursos<select id="fRec"><option value="T">Livres e direcionados</option><option value="L">Recursos livres</option><option value="D">Recursos direcionados</option></select></label>
+ <button class="btn ghost" id="bLimpa">Limpar filtros</button><div class="banner" id="ban"></div>`;
+ $("#fDe").value=ST.de;$("#fAte").value=ST.ate;
+ $("#fDe").onchange=e=>{ST.de=+e.target.value;if(ST.de>ST.ate-2)ST.de=Math.max(I24,ST.ate-2),$("#fDe").value=ST.de;render()};
+ $("#fAte").onchange=e=>{ST.ate=+e.target.value;if(ST.ate<ST.de+2)ST.ate=Math.min(LAST,ST.de+2),$("#fAte").value=ST.ate;render()};
+ $("#fCli").onchange=e=>{ST.cli=e.target.value;render()};$("#fRec").onchange=e=>{ST.rec=e.target.value;render()};
+ $("#bLimpa").onclick=()=>{Object.assign(ST,{de:I24,ate:LAST,cli:"T",rec:"T"});$("#fDe").value=ST.de;$("#fAte").value=ST.ate;$("#fCli").value="T";$("#fRec").value="T";render()};
+ const sg=DADOS.sgs;const cod=p=>Object.entries(sg).filter(([k])=>k.startsWith(p)).map(([,c])=>c).join(", ");
+ $("#foot").innerHTML=`<b>Fonte:</b> Banco Central do Brasil — Nota de Estatísticas Monetárias e de Crédito${DADOS.nota?" (divulgação de "+DADOS.nota+")":""} e séries do SGS. <b>Saldo:</b> ${cod("saldo_")}. <b>Concessões:</b> ${cod("conc_")}. <b>Taxa média de juros das concessões:</b> ${cod("taxa_")}. <b>Spread:</b> ${cod("spread_")}. <b>ICC (custo médio da carteira):</b> ${cod("icc_")}. <b>Inadimplência (atraso &gt; 90 dias):</b> ${cod("inad_")}. <b>Crédito/PIB:</b> 20622. <b>Crédito ampliado ao setor não financeiro:</b> 28183 (total) e 28185 (empresas). <b>Famílias:</b> endividamento 29037 (29038 sem financiamento habitacional) e comprometimento de renda 29034 (29035 sem habitacional). <b>Agregados:</b> base monetária 1788, papel-moeda em poder do público 27789, depósitos à vista 27790, M1 27791, M2 27810, M3 27813, M4 27815 (saldos de fim de período). <b>Selic:</b> meta (432), último valor do mês.
+ <b>Regras:</b> valores em R$ correntes (milhões no dado, exibidos em bi/tri); concessões sem ajuste sazonal, por isso a comparação é com o mesmo mês do ano anterior e pelo acumulado em 12 meses; variações em 12 meses calculadas com 2023 como base. Spread e ICC não têm, no SGS, a mesma abertura livres/direcionados × PF/PJ das demais séries; quando a combinação escolhida não existe, o painel mostra a mais próxima e avisa no cartão. Endividamento e comprometimento de renda saem com um mês de defasagem. Dados até ${labL(M[LAST])} · gerado em ${DADOS.gerado}.`;
+}
+
+function render(){
+ const i=ST.ate;
+ $("#refdt").textContent=labL(M[i]).replace(/^./,c=>c.toUpperCase());
+ $("#subsel").textContent="período "+labL(M[ST.de])+" a "+labL(M[ST.ate]);
+ const b=$("#ban");const f=ST.cli!=="T"||ST.rec!=="T";b.className="banner"+(f?" sel":"");
+ b.innerHTML=ST.tab==="agregados"?`Agregados monetários: os filtros de cliente e origem dos recursos não se aplicam.`:`Exibindo: <b>${sel()}</b> · ${labL(M[ST.de])} a ${labL(M[ST.ate])}`;
+ ({geral:rGeral,credito:rCredito,juros:rJuros,inad:rInad,familias:rFamilias,agregados:rAgreg})[ST.tab](i);
+}
+
+/* ---------- Visão geral ---------- */
+function rGeral(i){
+ const r=ST.rec,c=ST.cli,ks=K("saldo",r,c),kc=K("conc",r,c),kt=K("taxa",r,c),ki=K("inad",r,c),sp=fallback("spread"),ie=lv("endiv",i);
+ renderKPIs($("#kpis"),[
+  {l:"Saldo de crédito",v:fmtMi(v(ks,i)),n:`${fmtVar(v12(ks,i))} em 12m`,icon:"bank"},
+  {l:"Concessões no mês",v:fmtMi(v(kc,i)),n:`${fmtVar(v12(kc,i))} vs ${lab(M[i-12])}`,icon:"coin",c:"#36b5aa"},
+  {l:"Taxa média de juros",v:ppA(v(kt,i)),n:`${fmtPP(dpp(v(kt,i),v(kt,i-12)),1)} em 12m`,icon:"pct",c:"#667bd8"},
+  {l:"Spread bancário",v:fmtDec(v(sp.k,i),1)+" p.p.",n:`${fmtPP(dpp(v(sp.k,i),v(sp.k,i-12)),1)} em 12m${sp.exact?"":" · "+fbl(sp)}`,icon:"chart",c:"#c8d400"},
+  {l:"Inadimplência",v:pp(v(ki,i),1),n:`${fmtPPinv(dpp(v(ki,i),v(ki,i-12)),1)} em 12m`,icon:"alert",c:"#d85b73"},
+  {l:"Endividamento das famílias",v:pp(v("endiv",ie),1),n:`${labL(M[ie])} · ${fmtPPinv(dpp(v("endiv",ie),v("endiv",ie-12)),1)} em 12m`,icon:"users",c:"#80b918"}]);
+ $("#body").innerHTML=`<div class="grid g3">
+  <div class="col">${card("g1","bank","Saldo de crédito","R$ · fim do mês","PF, PJ e total da origem de recursos escolhida.")}${card("g4","pct","Taxa média de juros × Selic","% a.a.","Taxa média das concessões e meta Selic.")}</div>
+  <div class="col">${card("g2","chart","Crescimento da carteira em 12 meses","%","Variação do saldo sobre o mesmo mês do ano anterior.")}${card("g5","alert","Inadimplência","% da carteira","Atraso acima de 90 dias.")}</div>
+  <div class="col">${card("g3","list","Destaques de "+labL(M[i]),"","Calculados a partir das séries do SGS.")}${card("g6","pie","Composição da carteira",labL(M[i]),"Participação no saldo total do SFN.")}</div></div>
+  <div style="height:12px"></div>${card("g7","list","Quadro-resumo — "+sel(),labL(M[i]))}`;
+ lineChart($("#g1 .cb"),{x:X(),fmt:fmtMi,series:[ser("Total",K("saldo",r,"T"),CC.T),ser("Pessoa física",K("saldo",r,"PF"),CC.PF),ser("Pessoa jurídica",K("saldo",r,"PJ"),CC.PJ)]});
+ lineChart($("#g2 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:[ser("Total",K("saldo",r,"T"),CC.T,v12),ser("Pessoa física",K("saldo",r,"PF"),CC.PF,v12),ser("Pessoa jurídica",K("saldo",r,"PJ"),CC.PJ,v12)]});
+ lineChart($("#g4 .cb"),{x:X(),fmt:pp,afmt:pa,series:[ser("Total",K("taxa",r,"T"),CC.T),ser("Pessoa física",K("taxa",r,"PF"),CC.PF),ser("Pessoa jurídica",K("taxa",r,"PJ"),CC.PJ),ser("Meta Selic","selic","#56717a",null,{dash:"5 4"})]});
+ lineChart($("#g5 .cb"),{x:X(),fmt:pp,afmt:pa,series:[ser("Total",K("inad",r,"T"),CC.T),ser("Pessoa física",K("inad",r,"PF"),CC.PF),ser("Pessoa jurídica",K("inad",r,"PJ"),CC.PJ)]});
+ const t=v("saldo_T_T",i),tt=v("taxa_T_T",i),ii=v("inad_T_T",i);
+ $("#g3 .cb").innerHTML=`<ul class="hl">
+  <li>Carteira do SFN em <b>${fmtMi(t)}</b>: ${fmtVar(vm("saldo_T_T",i))} no mês e ${fmtVar(v12("saldo_T_T",i))} em 12 meses (PF ${fmtVar(v12("saldo_T_PF",i))}, PJ ${fmtVar(v12("saldo_T_PJ",i))}).</li>
+  <li>Concessões acumuladas em 12 meses: <b>${fmtMi(ac12("conc_T_T",i))}</b>, ${fmtVar(varPct(ac12("conc_T_T",i),ac12("conc_T_T",i-12)))} sobre os 12 meses anteriores.</li>
+  <li>Taxa média das concessões em <b>${ppA(tt)}</b> (${fmtPP(tt-v("taxa_T_T",i-1),1)} no mês); recursos livres a <b>${ppA(v("taxa_L_T",i))}</b>; spread de <b>${fmtDec(v("spread_T_T",i),1)} p.p.</b></li>
+  <li>Inadimplência total em <b>${pp(ii,1)}</b> (${fmtPPinv(ii-v("inad_T_T",i-12),1)} em 12m); PF ${pp(v("inad_T_PF",i),1)}, PJ ${pp(v("inad_T_PJ",i),1)}.</li>
+  <li>Famílias: endividamento de <b>${pp(v("endiv",ie),1)}</b> e comprometimento de renda de <b>${pp(v("compr",lv("compr",i)),1)}</b> (${labL(M[ie])}).</li>
+  <li>M4 em <b>${fmtMi(v("m4",i))}</b> (${fmtVar(v12("m4",i))} em 12m); base monetária em ${fmtMi(v("base",i))}.</li></ul>`;
+ stack100($("#g6 .cb"),[{l:"PF livres",v:v("saldo_L_PF",i),c:PAL[2]},{l:"PF direcionados",v:v("saldo_D_PF",i),c:"#a9b6ec"},{l:"PJ livres",v:v("saldo_L_PJ",i),c:PAL[3]},{l:"PJ direcionados",v:v("saldo_D_PJ",i),c:"#c3e08a"}]);
+ hbars($("#g6 .cb").appendChild(document.createElement("div")),[["PF livres","saldo_L_PF",PAL[2]],["PF direcionados","saldo_D_PF","#a9b6ec"],["PJ livres","saldo_L_PJ",PAL[3]],["PJ direcionados","saldo_D_PJ","#c3e08a"]].map(([l,k,c])=>({l,v:v(k,i),c})),{fmt:fmtMi,sub:r=>""});
+ resumo($("#g7 .cb"),i,r,c);
+}
+function resumo(el,i,r,c){
+ const sp=fallback("spread"),ic=fallback("icc");
+ const rows=[["Saldo de crédito",K("saldo",r,c),"mi"],["Concessões no mês",K("conc",r,c),"mi"],["Taxa média de juros (% a.a.)",K("taxa",r,c),"p"],["Spread (p.p.)"+(sp.exact?"":" — "+fbl(sp)),sp.k,"p"],["ICC (% a.a.)"+(ic.exact?"":" — "+fbl(ic)),ic.k,"p"],["Inadimplência (%)",K("inad",r,c),"p"]].map(([n,k,t])=>({n,k,t,a:v(k,i),b:v(k,i-1),y:v(k,i-12)}));
+ table(el,{rows,cols:[{h:"Indicador",v:o=>o.n},{h:lab(M[i]),v:o=>o.a,f:(x,o)=>o.t==="mi"?fmtMi(x):fmtDec(x,2)},{h:lab(M[i-1]),v:o=>o.b,f:(x,o)=>o.t==="mi"?fmtMi(x):fmtDec(x,2)},{h:lab(M[i-12]),v:o=>o.y,f:(x,o)=>o.t==="mi"?fmtMi(x):fmtDec(x,2)},{h:"Δ mês",v:o=>o.t==="mi"?varPct(o.a,o.b):o.a-o.b,f:(x,o)=>o.t==="mi"?fmtVar(x):fmtPP(x,2)},{h:"Δ 12m",v:o=>o.t==="mi"?varPct(o.a,o.y):o.a-o.y,f:(x,o)=>o.t==="mi"?fmtVar(x):fmtPP(x,2)}]});
+}
+
+/* ---------- Saldo e concessões ---------- */
+function rCredito(i){
+ const r=ST.rec,c=ST.cli,ks=K("saldo",r,c),kc=K("conc",r,c);
+ renderKPIs($("#kpis"),[
+  {l:"Saldo · "+selAbbrL(),v:fmtMi(v(ks,i)),n:`${fmtVar(vm(ks,i))} no mês`,icon:"bank"},
+  {l:"Saldo · 12 meses",v:fmtVar(v12(ks,i)),n:`em ${lab(M[i-12])}: ${fmtMi(v(ks,i-12))}`,icon:"chart",c:"#36b5aa"},
+  {l:"Concessões no mês",v:fmtMi(v(kc,i)),n:`${fmtVar(v12(kc,i))} vs ${lab(M[i-12])}`,icon:"coin",c:"#667bd8"},
+  {l:"Concessões em 12 meses",v:fmtMi(ac12(kc,i)),n:`${fmtVar(varPct(ac12(kc,i),ac12(kc,i-12)))} vs 12m anteriores`,icon:"plus",c:"#80b918"},
+  {l:"Crédito / PIB",v:pp(v("pib",i),1),n:`${fmtPP(dpp(v("pib",i),v("pib",i-12)),1)} em 12m`,icon:"pie",c:"#c8d400"},
+  {l:"Crédito ampliado",v:fmtMi(v("amp_T",i)),n:`${fmtVar(v12("amp_T",i))} em 12m · setor não financeiro`,icon:"shield",c:"#d85b73"}]);
+ $("#body").innerHTML=`<div class="grid g3">
+  <div class="col">${card("c1","bank","Saldo por origem dos recursos",CLI[c],"Total, livres e direcionados para o cliente escolhido.")}${card("c4","chart","Saldo — variação em 12 meses","%",`Livres × direcionados · ${CLI[c]}.`)}</div>
+  <div class="col">${card("c2","coin","Concessões mensais",sel(),"Novas operações no mês (sem ajuste sazonal) e o mesmo mês do ano anterior.")}${card("c5","plus","Concessões acumuladas em 12 meses","R$",`Soma móvel de 12 meses · ${CLI[c]}.`)}</div>
+  <div class="col">${card("c3","pie","Crédito do SFN / PIB","%","Saldo total das operações de crédito em relação ao PIB.")}${card("c6","shield","Crédito ampliado ao setor não financeiro","R$","Empréstimos do SFN e externos, títulos de dívida e títulos públicos.")}</div></div>
+  <div style="height:12px"></div>${card("c7","list","Série mensal — "+sel(),"R$")}`;
+ lineChart($("#c1 .cb"),{x:X(),fmt:fmtMi,series:["T","L","D"].map(rr=>ser(REC[rr],K("saldo",rr,c),RC[rr]))});
+ lineChart($("#c4 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:["T","L","D"].map(rr=>ser(REC[rr],K("saldo",rr,c),RC[rr],v12))});
+ columnChart($("#c2 .cb"),{x:X(),fmt:fmtMi,series:[ser("Mês",kc,PAL[0]),{name:"Mesmo mês do ano anterior",color:"#bddbd5",values:R().map(j=>v(kc,j-12))}]});
+ lineChart($("#c5 .cb"),{x:X(),fmt:fmtMi,series:["T","L","D"].map(rr=>ser(REC[rr],K("conc",rr,c),RC[rr],ac12))});
+ lineChart($("#c3 .cb"),{x:X(),fmt:x=>pp(x,2),afmt:pa,h:200,series:[ser("Crédito/PIB","pib",PAL[0])]});
+ lineChart($("#c6 .cb"),{x:X(),fmt:fmtMi,h:200,series:[ser("Total","amp_T",PAL[0]),ser("Empresas","amp_PJ",PAL[3])]});
+ const rows=R().reverse().map(j=>({m:M[j],s:v(ks,j),sv:vm(ks,j),s12:v12(ks,j),cc:v(kc,j),c12:v12(kc,j),a:ac12(kc,j)}));
+ table($("#c7 .cb"),{rows,cols:[{h:"Mês",v:o=>labL(o.m),sv:o=>o.m},{h:"Saldo",v:o=>o.s,f:fmtMi},{h:"Δ mês",v:o=>o.sv,f:x=>fmtVar(x,2)},{h:"Δ 12m",v:o=>o.s12,f:x=>fmtVar(x)},{h:"Concessões",v:o=>o.cc,f:fmtMi},{h:"Δ vs ano ant.",v:o=>o.c12,f:x=>fmtVar(x)},{h:"Concessões 12m",v:o=>o.a,f:fmtMi}]});
+}
+const selAbbrL=()=>ST.rec==="T"&&ST.cli==="T"?"total SFN":selAbbr(ST.rec,ST.cli);
+
+/* ---------- Juros, spread e ICC ---------- */
+function rJuros(i){
+ const r=ST.rec,c=ST.cli,kt=K("taxa",r,c),sp=fallback("spread"),ic=fallback("icc"),s=v("selic",i);
+ const nt=x=>x.exact?"":" · "+fbl(x);
+ renderKPIs($("#kpis"),[
+  {l:"Taxa média · "+selAbbrL(),v:ppA(v(kt,i)),n:`${fmtPP(dpp(v(kt,i),v(kt,i-1)),2)} no mês`,icon:"pct"},
+  {l:"Taxa · 12 meses",v:fmtPP(dpp(v(kt,i),v(kt,i-12)),2),n:`em ${lab(M[i-12])}: ${ppA(v(kt,i-12))}`,icon:"chart",c:"#36b5aa"},
+  {l:"Spread bancário",v:fmtDec(v(sp.k,i),2)+" p.p.",n:`${fmtPP(dpp(v(sp.k,i),v(sp.k,i-12)),2)} em 12m${nt(sp)}`,icon:"coin",c:"#667bd8"},
+  {l:"ICC (custo da carteira)",v:ppA(v(ic.k,i)),n:`${fmtPP(dpp(v(ic.k,i),v(ic.k,i-12)),2)} em 12m${nt(ic)}`,icon:"bank",c:"#80b918"},
+  {l:"Meta Selic",v:pp(s),n:`fim de ${labL(M[i])} · 12m antes ${pp(v("selic",i-12))}`,icon:"shield",c:"#c8d400"},
+  {l:"Taxa total − Selic",v:fmtDec(v("taxa_T_T",i)-s,2)+" p.p.",n:"diferença ilustrativa",icon:"alert",c:"#d85b73"}]);
+ $("#body").innerHTML=`<div class="grid g3">
+  <div class="col">${card("j1","pct","Taxa média por origem dos recursos",CLI[c]+" · % a.a.","Taxa média das concessões e meta Selic.")}${card("j4","bank","ICC — custo médio da carteira","% a.a.","Custo de toda a carteira ativa, não só das novas operações.")}</div>
+  <div class="col">${card("j2","users","Taxa média por cliente",REC[r]+" · % a.a.","Pessoa física, pessoa jurídica e total.")}${card("j5","chart","Taxa das concessões × ICC",sel()+" · % a.a.","Quando a taxa das novas operações fica acima do ICC, o custo da carteira tende a subir.")}</div>
+  <div class="col">${card("j3","coin","Spread bancário","p.p.","Taxa de aplicação menos custo de captação.")}${card("j6","list","Quadro de taxas — "+labL(M[i]),"% a.a.","Origem dos recursos × cliente; variação em 12 meses em p.p.")}</div></div>`;
+ lineChart($("#j1 .cb"),{x:X(),fmt:pp,afmt:pa,series:[...["T","L","D"].map(rr=>ser(REC[rr],K("taxa",rr,c),RC[rr])),ser("Meta Selic","selic","#56717a",null,{dash:"5 4"})]});
+ lineChart($("#j2 .cb"),{x:X(),fmt:pp,afmt:pa,series:["T","PF","PJ"].map(cc=>ser(CLI[cc],K("taxa",r,cc),CC[cc]))});
+ lineChart($("#j3 .cb"),{x:X(),fmt:x=>fmtDec(x,2)+" p.p.",afmt:x=>fmtDec(x,0),series:[ser("Total","spread_T_T",PAL[0]),ser("Pessoa física","spread_T_PF",PAL[2]),ser("Pessoa jurídica","spread_T_PJ",PAL[3]),ser("Recursos livres","spread_L_T",PAL[1],null,{dash:"5 4"})]});
+ lineChart($("#j4 .cb"),{x:X(),fmt:pp,afmt:pa,series:[ser("Total","icc_T_T",PAL[0]),ser("Pessoa física","icc_T_PF",PAL[2]),ser("Pessoa jurídica","icc_T_PJ",PAL[3]),ser("Recursos livres","icc_L_T",PAL[1],null,{dash:"5 4"})]});
+ lineChart($("#j5 .cb"),{x:X(),fmt:pp,afmt:pa,series:[ser("Taxa das concessões",kt,PAL[0]),ser("ICC"+nt(ic),ic.k,PAL[4])]});
+ const rows=[];["T","L","D"].forEach(rr=>["T","PF","PJ"].forEach(cc=>{const k=K("taxa",rr,cc);rows.push({n:(rr==="T"?"Total":rr==="L"?"Livres":"Direcionados")+" · "+CLI[cc],a:v(k,i),d:dpp(v(k,i),v(k,i-12)),s:has(K("spread",rr,cc))?v(K("spread",rr,cc),i):null})}));
+ rows[0].n="Total SFN";
+ table($("#j6 .cb"),{rows,cols:[{h:"Recorte",v:o=>o.n},{h:"Taxa",v:o=>o.a,f:x=>pp(x)},{h:"Δ 12m",v:o=>o.d,f:x=>fmtPP(x,2)},{h:"Spread",v:o=>o.s,f:x=>x==null?"—":fmtDec(x,2)}]});
+}
+
+/* ---------- Inadimplência ---------- */
+function rInad(i){
+ const r=ST.rec,c=ST.cli;
+ const kp=(rr,cc)=>{const k=K("inad",rr,cc);return {l:(rr==="T"&&cc==="T"?"Total SFN":REC[rr].replace("Recursos ","")+(cc==="T"?"":" · "+cc)),v:pp(v(k,i),2),n:`${fmtPPinv(dpp(v(k,i),v(k,i-12)),2)} em 12m`}};
+ renderKPIs($("#kpis"),[{...kp("T","T"),icon:"alert",c:"#d85b73"},{...kp("T","PF"),l:"Pessoa física",icon:"users",c:PAL[2]},{...kp("T","PJ"),l:"Pessoa jurídica",icon:"bank",c:PAL[3]},{...kp("L","T"),l:"Recursos livres",icon:"coin",c:PAL[1]},{...kp("D","T"),l:"Recursos direcionados",icon:"shield",c:PAL[6]},{...kp(r,c),l:"Seleção · "+selAbbrL(),icon:"chart"}]);
+ $("#body").innerHTML=`<div class="grid g3">
+  <div class="col">${card("n1","alert","Por origem dos recursos",CLI[c]+" · %","Carteira com atraso acima de 90 dias.")}</div>
+  <div class="col">${card("n2","users","Por cliente",REC[r]+" · %","Pessoa física, pessoa jurídica e total.")}</div>
+  <div class="col">${card("n3","list","Matriz de inadimplência — "+labL(M[i]),"%","Origem dos recursos × cliente; variação no mês e em 12 meses em p.p.")}</div></div>
+  <div style="height:12px"></div><div class="grid g2e">${card("n4","chart","Variação em 12 meses","p.p.",`Diferença para o mesmo mês do ano anterior · ${sel()}.`)}${card("n5","bank","Saldo × inadimplência",sel(),"Crescimento da carteira em 12 meses (%) e nível de inadimplência (%).")}</div>`;
+ lineChart($("#n1 .cb"),{x:X(),fmt:pp,afmt:pa,h:260,series:["T","L","D"].map(rr=>ser(REC[rr],K("inad",rr,c),RC[rr]))});
+ lineChart($("#n2 .cb"),{x:X(),fmt:pp,afmt:pa,h:260,series:["T","PF","PJ"].map(cc=>ser(CLI[cc],K("inad",r,cc),CC[cc]))});
+ const rows=[];["T","L","D"].forEach(rr=>["T","PF","PJ"].forEach(cc=>{const k=K("inad",rr,cc);rows.push({n:rr==="T"&&cc==="T"?"Total SFN":(rr==="T"?"Total":rr==="L"?"Livres":"Direcionados")+" · "+CLI[cc],a:v(k,i),m:dpp(v(k,i),v(k,i-1)),d:dpp(v(k,i),v(k,i-12)),mx:Math.max(...R().map(j=>v(k,j)))})}));
+ table($("#n3 .cb"),{rows,cols:[{h:"Recorte",v:o=>o.n},{h:"Inad.",v:o=>o.a,f:x=>pp(x)},{h:"Δ mês",v:o=>o.m,f:x=>fmtPPinv(x,2)},{h:"Δ 12m",v:o=>o.d,f:x=>fmtPPinv(x,2)}]});
+ const k=K("inad",r,c);
+ columnChart($("#n4 .cb"),{x:X(),fmt:x=>fmtDec(x,2)+" p.p.",afmt:x=>fmtDec(x,1),series:[{name:"Δ 12m",color:PAL[4],values:R().map(j=>Math.max(0,dpp(v(k,j),v(k,j-12))??0))}]});
+ if(R().some(j=>dpp(v(k,j),v(k,j-12))<0))$("#n4 .cb").insertAdjacentHTML("beforeend",`<div class="note">Meses com queda em 12 meses aparecem sem barra.</div>`);
+ lineChart($("#n5 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:[ser("Saldo · Δ 12m",K("saldo",r,c),PAL[0],v12),ser("Inadimplência",k,PAL[4])]});
+}
+
+/* ---------- Famílias ---------- */
+function rFamilias(i){
+ const ie=lv("endiv",i),ic=lv("compr",i);
+ renderKPIs($("#kpis"),[
+  {l:"Endividamento",v:pp(v("endiv",ie),1),n:`${labL(M[ie])} · ${fmtPPinv(dpp(v("endiv",ie),v("endiv",ie-12)),1)} em 12m`,icon:"users"},
+  {l:"Endividamento s/ habitacional",v:pp(v("endiv_sh",ie),1),n:`${fmtPPinv(dpp(v("endiv_sh",ie),v("endiv_sh",ie-12)),1)} em 12m`,icon:"bank",c:"#36b5aa"},
+  {l:"Comprometimento de renda",v:pp(v("compr",ic),1),n:`${labL(M[ic])} · ${fmtPPinv(dpp(v("compr",ic),v("compr",ic-12)),1)} em 12m`,icon:"pct",c:"#667bd8"},
+  {l:"Compr. s/ habitacional",v:pp(v("compr_sh",ic),1),n:`${fmtPPinv(dpp(v("compr_sh",ic),v("compr_sh",ic-12)),1)} em 12m`,icon:"coin",c:"#80b918"},
+  {l:"Crédito PF",v:fmtMi(v("saldo_T_PF",i)),n:`${fmtVar(v12("saldo_T_PF",i))} em 12m`,icon:"chart",c:"#c8d400"},
+  {l:"Inadimplência PF",v:pp(v("inad_T_PF",i),2),n:`${fmtPPinv(dpp(v("inad_T_PF",i),v("inad_T_PF",i-12)),2)} em 12m`,icon:"alert",c:"#d85b73"}]);
+ $("#body").innerHTML=`<div class="grid g3">
+  <div class="col">${card("f1","users","Endividamento das famílias","% da renda de 12 meses","Dívida com o SFN em relação à renda acumulada em 12 meses.")}${card("f4","bank","Saldo PF — livres × direcionados","R$","Direcionados incluem habitacional, rural e BNDES.")}</div>
+  <div class="col">${card("f2","pct","Comprometimento de renda","% da renda mensal","Parcela da renda mensal usada no serviço da dívida (juros + amortização).")}${card("f5","coin","Taxa média PF","% a.a.","Livres, direcionados e total.")}</div>
+  <div class="col">${card("f3","chart","Crescimento do crédito PF em 12 meses","%","Livres, direcionados e total.")}${card("f6","alert","Inadimplência PF","%","Livres, direcionados e total.")}</div></div>`;
+ lineChart($("#f1 .cb"),{x:X(),fmt:pp,afmt:pa,series:[ser("Total","endiv",PAL[0]),ser("Sem financiamento habitacional","endiv_sh",PAL[1])]});
+ lineChart($("#f2 .cb"),{x:X(),fmt:pp,afmt:pa,series:[ser("Total","compr",PAL[0]),ser("Sem financiamento habitacional","compr_sh",PAL[1])]});
+ lineChart($("#f3 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:["T","L","D"].map(rr=>ser(REC[rr],K("saldo",rr,"PF"),RC[rr],v12))});
+ lineChart($("#f4 .cb"),{x:X(),fmt:fmtMi,series:["L","D"].map(rr=>ser(REC[rr],K("saldo",rr,"PF"),RC[rr]))});
+ lineChart($("#f5 .cb"),{x:X(),fmt:pp,afmt:pa,series:["T","L","D"].map(rr=>ser(REC[rr],K("taxa",rr,"PF"),RC[rr]))});
+ lineChart($("#f6 .cb"),{x:X(),fmt:pp,afmt:pa,series:["T","L","D"].map(rr=>ser(REC[rr],K("inad",rr,"PF"),RC[rr]))});
+}
+
+/* ---------- Agregados monetários ---------- */
+function rAgreg(i){
+ const AG=[["base","Base monetária",PAL[7]],["pmpp","Papel-moeda em poder do público",PAL[5]],["dv","Depósitos à vista",PAL[6]],["m1","M1",PAL[0]],["m2","M2",PAL[2]],["m3","M3",PAL[1]],["m4","M4",PAL[4]]];
+ renderKPIs($("#kpis"),[["base","Base monetária","bank"],["m1","M1","coin"],["m2","M2","chart"],["m3","M3","pie"],["m4","M4","shield"],["pmpp","Papel-moeda c/ público","users"]].map(([k,l,ic],j)=>({l,v:fmtMi(v(k,i)),n:`${fmtVar(vm(k,i))} no mês · ${fmtVar(v12(k,i))} em 12m`,icon:ic,c:[PAL[7],PAL[0],PAL[2],PAL[1],PAL[4],PAL[5]][j]})));
+ $("#body").innerHTML=`<div class="grid g3">
+  <div class="col">${card("a1","bank","Base monetária","R$","Papel-moeda emitido + reservas bancárias.")}${card("a4","coin","M1 e seus componentes","R$","M1 = papel-moeda em poder do público + depósitos à vista.")}</div>
+  <div class="col">${card("a2","chart","Meios de pagamento ampliados","R$","M2 (M1 + depósitos a prazo, poupança e títulos privados), M3 (+ fundos e compromissadas) e M4 (+ títulos públicos).")}${card("a5","pct","Variação em 12 meses","%","Crescimento de cada agregado sobre o mesmo mês do ano anterior.")}</div>
+  <div class="col">${card("a3","pie","Composição do M4",labL(M[i]),"Quanto cada camada acrescenta ao agregado anterior.")}${card("a6","list","Quadro dos agregados — "+labL(M[i]),"R$")}</div></div>`;
+ lineChart($("#a1 .cb"),{x:X(),fmt:fmtMi,series:[ser("Base monetária","base",PAL[7])]});
+ lineChart($("#a4 .cb"),{x:X(),fmt:fmtMi,series:[ser("M1","m1",PAL[0]),ser("Papel-moeda em poder do público","pmpp",PAL[5]),ser("Depósitos à vista","dv",PAL[6])]});
+ lineChart($("#a2 .cb"),{x:X(),fmt:fmtMi,series:[ser("M2","m2",PAL[2]),ser("M3","m3",PAL[1]),ser("M4","m4",PAL[4])]});
+ lineChart($("#a5 .cb"),{x:X(),fmt:x=>pp(x,1),afmt:pa,series:AG.filter(a=>["base","m1","m2","m3","m4"].includes(a[0])).map(([k,n,c])=>ser(n,k,c,v12))});
+ stack100($("#a3 .cb"),[{l:"M1",v:v("m1",i),c:PAL[0]},{l:"M2 − M1",v:v("m2",i)-v("m1",i),c:PAL[2]},{l:"M3 − M2",v:v("m3",i)-v("m2",i),c:PAL[1]},{l:"M4 − M3",v:v("m4",i)-v("m3",i),c:PAL[4]}]);
+ hbars($("#a3 .cb").appendChild(document.createElement("div")),[["M1","m1",null,PAL[0]],["M2 − M1","m2","m1",PAL[2]],["M3 − M2","m3","m2",PAL[1]],["M4 − M3","m4","m3",PAL[4]]].map(([l,a,b,c])=>({l,v:v(a,i)-(b?v(b,i):0),c})),{fmt:fmtMi});
+ table($("#a6 .cb"),{rows:AG.map(([k,n])=>({n,a:v(k,i),m:vm(k,i),y:v12(k,i)})),cols:[{h:"Agregado",v:o=>o.n},{h:"Saldo",v:o=>o.a,f:fmtMi},{h:"Δ mês",v:o=>o.m,f:x=>fmtVar(x)},{h:"Δ 12m",v:o=>o.y,f:x=>fmtVar(x)}]});
+}
+{const st=document.createElement("style");st.textContent="@media print{.wrap{zoom:.54!important}.tabs{display:none}}";document.head.appendChild(st)}
+window.render=render;buildLayout();render();
+</script>
+</body></html>
